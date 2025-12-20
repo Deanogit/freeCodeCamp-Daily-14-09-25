@@ -12,16 +12,19 @@ function getWords(paragraph) {
   const regex = /[\,\.\!]/g;
   const clean = paragraph.replaceAll(regex, '').toLowerCase();
   const arr = clean.split(' ');
-  console.log(arr);
+
+  //    console.log(arr)
+
   const mapper = new Map();
   arr.forEach((word) => {
-    if (mapper.has(word)) {
-      mapper.set(word, mapper.get(word) + 1);
-    } else {
-      mapper.set(word, 1);
-    }
+    // if (mapper.has(word)) {
+    mapper.set(word, (mapper.get(word) || 0) + 1);
+    //} else {
+    // mapper.set(word, 1)
+    // }
   });
-  console.log(mapper);
+  // console.log(mapper)
+
   const resultArr = [];
   for (const [key, value] of mapper) {
     resultArr.push([key, value]);
@@ -29,10 +32,10 @@ function getWords(paragraph) {
 
   // get top 3
   // sort highest by value
-  let max = 0;
-  for (const [key, value] of resultArr) {
-    resultArr.sort((a, b) => b[value] - a[value]);
-  }
+  // let max = 0;
+  // for (const [key, value] of resultArr) {
+  resultArr.sort((a, b) => b[1] - a[1]);
+  // }
   console.log(resultArr);
 
   const topThree = resultArr.slice(0, 3).map((pair) => pair[0]);
